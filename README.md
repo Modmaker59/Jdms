@@ -1,2 +1,21 @@
 # Jdms
-name: build on: [push, workflow_dispatch] jobs:   build:     runs-on: ubuntu-latest     steps:       - uses: actions/checkout@v4       - run: unzip -o vexbot-chat-source.zip       - uses: actions/setup-java@v4         with:           distribution: temurin           java-version: 21       - uses: gradle/actions/setup-gradle@v4         with:         
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o vexbot-chat-source.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.1
+      - run: gradle build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vexbot-chat
+          path: build/libs/*.jar        
